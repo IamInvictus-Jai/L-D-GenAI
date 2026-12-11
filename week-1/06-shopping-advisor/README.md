@@ -98,3 +98,19 @@ Recorded live responses for every request, with the server's tool log, are in [d
 ## Limitations
 
 Search results are a small live sample, not confirmed current prices or stock. Open the cited links to check them. The store catalogue is fictional.
+
+## Screenshots
+
+Postman screenshots of the seven acceptance prompts from the brief, in `docs/evidences/`:
+
+| # | Prompt | Result | Screenshot |
+| --- | --- | --- | --- |
+| 01 | Price of MacBook Air? | 200, our store price INR 90,000 | [01-internal-price-lookup.png](docs/evidences/01-internal-price-lookup.png) |
+| 02 | Laptops under or equal to INR 60,000? | 200, Lenovo, ASUS, Dell (Dell out of stock) | [02-category-filter-with-stock-disclosure.png](docs/evidences/02-category-filter-with-stock-disclosure.png) |
+| 03 | Is Dell Inspiron available? | 200, out of stock | [03-stock-check.png](docs/evidences/03-stock-check.png) |
+| 04 | Recommend an available 16GB laptop within INR 60,000 | 200, ASUS Vivobook | [04-recommendation-in-stock-16gb-laptop.png](docs/evidences/04-recommendation-in-stock-16gb-laptop.png) |
+| 05 | Compare ASUS Vivobook with online prices | 200, store tool and Tavily search | [05-store-versus-online.png](docs/evidences/05-store-versus-online.png) |
+| 06 | Laptop and accessories within INR 60,000 | 200, multiple lookups and bundle totals | [06-multiple-lookups-with-budget.png](docs/evidences/06-multiple-lookups-with-budget.png) |
+| 07 | What is an operating system? | 200, direct answer, no tool | [07-general-knowledge.png](docs/evidences/07-general-knowledge.png) |
+
+Tool execution: [08-terminal-tool-log.png](docs/evidences/08-terminal-tool-log.png) shows the server terminal. Store questions use only the store tools, `tavily_search` runs only for the online comparison (followed by the URLs it returned), and the general knowledge question shows no tool line.
