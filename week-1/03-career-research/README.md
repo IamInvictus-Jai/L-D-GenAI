@@ -83,3 +83,19 @@ Recorded live responses for every request, with the server's tool log, are in [d
 ## Limitations
 
 Results come from a small live search sample (up to five results per search), not the whole job market. Open the cited links to confirm they support the claims.
+
+## Screenshots
+
+Postman screenshots of the acceptance scenarios from the brief, in `docs/evidences/`:
+
+| # | Scenario | Result | Screenshot |
+| --- | --- | --- | --- |
+| 01 | Frontend role, React skills | 200, frontend-specific roadmap | [01-frontend-role-react-skills.png](docs/evidences/01-frontend-role-react-skills.png) |
+| 02 | Backend role, Node.js skills | 200, backend-specific roadmap | [02-backend-role-node-js-skills.png](docs/evidences/02-backend-role-node-js-skills.png) |
+| 03 | AI Engineer, no skills | 200, beginner-friendly plan | [03-ai-engineer-no-skills.png](docs/evidences/03-ai-engineer-no-skills.png) |
+| 04 | Different location (Germany) | 200, Germany-specific requirements | [04-different-location.png](docs/evidences/04-different-location.png) |
+| 06 | Missing target role | 400, validation error | [06-missing-targetrole.png](docs/evidences/06-missing-targetrole.png) |
+
+Tool execution: [07-tavily-tool-execution.png](docs/evidences/07-tavily-tool-execution.png) shows the server terminal with one `[tool] tavily_search` line per request and the URLs each search returned.
+
+The search-failure scenario (Tavily key deliberately invalid, answer discloses that search was unavailable) is recorded in [docs/sample-runs.md](docs/sample-runs.md).
