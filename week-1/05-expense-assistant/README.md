@@ -94,3 +94,20 @@ A combined question produces several lines. If a question produces no `[tool]` l
 Open `requests.http` in VS Code with the REST Client extension and click "Send Request" above each request. It contains the seven acceptance prompts from the brief, the combined example prompt and an empty prompt. Start the server first and watch the terminal for the `[tool]` lines.
 
 Recorded live responses for every request, with the server's tool log, are in [docs/sample-runs.md](docs/sample-runs.md).
+
+## Screenshots
+
+Postman screenshots of the acceptance prompts from the brief, in `docs/evidences/`:
+
+| # | Prompt | Result | Screenshot |
+| --- | --- | --- | --- |
+| 01 | How much have I spent? | 200, INR 13,500 | [01-total.png](docs/evidences/01-total.png) |
+| 02 | How much did I spend on food? | 200, INR 2,200 | [02-food.png](docs/evidences/02-food.png) |
+| 03 | Which category is highest? | 200, shopping (INR 5,500) | [03-highest-category.png](docs/evidences/03-highest-category.png) |
+| 04 | How much budget remains? | 200, INR 6,500 of 20,000 | [04-remaining-budget.png](docs/evidences/04-remaining-budget.png) |
+| 05 | Can I spend another INR 8,000? | 200, exceeds budget by INR 1,500 | [05-proposed-purchase.png](docs/evidences/05-proposed-purchase.png) |
+| 06 | How can I reduce expenses? | 200, suggestions based on the actual breakdown | [06-grounded-suggestions.png](docs/evidences/06-grounded-suggestions.png) |
+
+Tool execution: [07-terminal-tool-log.png](docs/evidences/07-terminal-tool-log.png) shows the server terminal with the `[tool]` line for each prompt, including `get_budget_status {"proposedAmount":8000}` for the purchase check.
+
+The unknown-category prompt ("How much did I spend on rent?" answers that no expenses are recorded for rent) is recorded in [docs/sample-runs.md](docs/sample-runs.md).
