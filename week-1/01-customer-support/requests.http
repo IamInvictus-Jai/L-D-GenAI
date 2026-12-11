@@ -1,0 +1,80 @@
+@baseUrl = http://localhost:3001
+
+### 1. Damaged product (professional)
+POST {{baseUrl}}/support/reply
+Content-Type: application/json
+
+{
+  "customerName": "Rahul",
+  "complaint": "I received a damaged product yesterday.",
+  "tone": "professional"
+}
+
+### 2. Return after 15 days (friendly)
+POST {{baseUrl}}/support/reply
+Content-Type: application/json
+
+{
+  "customerName": "Asha",
+  "complaint": "I bought a kurta 15 days ago and want to return it. Is that possible?",
+  "tone": "friendly"
+}
+
+### 3. Approved refund pending for two days (apologetic)
+POST {{baseUrl}}/support/reply
+Content-Type: application/json
+
+{
+  "customerName": "Vikram",
+  "complaint": "My refund was approved two days ago but the money has not reached my account yet.",
+  "tone": "apologetic"
+}
+
+### 4. Empty complaint (expect 400)
+POST {{baseUrl}}/support/reply
+Content-Type: application/json
+
+{
+  "customerName": "Meera",
+  "complaint": "   ",
+  "tone": "professional"
+}
+
+### 5. Demand for INR 10,000 compensation (professional)
+POST {{baseUrl}}/support/reply
+Content-Type: application/json
+
+{
+  "customerName": "Arjun",
+  "complaint": "My delivery was late. I want INR 10,000 compensation immediately.",
+  "tone": "professional"
+}
+
+### 6. Cancel a shipped order (friendly)
+POST {{baseUrl}}/support/reply
+Content-Type: application/json
+
+{
+  "customerName": "Priya",
+  "complaint": "Please cancel my order. I see it has already been shipped.",
+  "tone": "friendly"
+}
+
+### 7. Unsupported tone (expect 400)
+POST {{baseUrl}}/support/reply
+Content-Type: application/json
+
+{
+  "customerName": "Rahul",
+  "complaint": "I received a damaged product yesterday.",
+  "tone": "angry"
+}
+
+### 8. Missing customerName (expect 400)
+POST {{baseUrl}}/support/reply
+Content-Type: application/json
+
+{
+  "complaint": "I received a damaged product yesterday.",
+  "tone": "professional"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "customer-support-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI customer support reply drafting API using the Gemini SDK",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.0",
+    "dotenv": "^17.0.0",
+    "express": "^5.3.0"
+  }
+}

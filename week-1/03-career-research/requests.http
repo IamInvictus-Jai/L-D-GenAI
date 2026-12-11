@@ -1,0 +1,90 @@
+@baseUrl = http://localhost:3003
+
+### 1. Frontend role, React skills
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Frontend Developer",
+  "currentSkills": ["HTML", "CSS", "JavaScript", "React"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 2. Backend role, Node.js skills
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 3. AI Engineer, no skills (beginner)
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "AI Engineer",
+  "currentSkills": [],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 4. Different location (Germany)
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js", "Express"],
+  "experienceLevel": "Junior",
+  "location": "Germany"
+}
+
+### 5. Bonus: weeksAvailable = 6
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js"],
+  "experienceLevel": "Fresher",
+  "location": "India",
+  "weeksAvailable": 6
+}
+
+### 6. Missing targetRole (expect 400)
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "currentSkills": ["JavaScript"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 7. currentSkills not an array (expect 400)
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": "JavaScript, Node.js",
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 8. Invalid weeksAvailable (expect 400)
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript"],
+  "experienceLevel": "Fresher",
+  "location": "India",
+  "weeksAvailable": 0
+}

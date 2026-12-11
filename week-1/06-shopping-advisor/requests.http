@@ -1,0 +1,81 @@
+@baseUrl = http://localhost:3006
+
+### 1. Internal price lookup
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Price of MacBook Air?"
+}
+
+### 2. Category filter with stock disclosure
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Laptops under or equal to INR 60,000?"
+}
+
+### 3. Stock check
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Is Dell Inspiron available?"
+}
+
+### 4. Recommendation: in-stock 16GB laptop
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Recommend an available 16GB laptop within INR 60,000"
+}
+
+### 5. Store versus online (internal tool and web search)
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Compare ASUS Vivobook with online prices"
+}
+
+### 6. Multiple lookups with budget
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "Laptop and accessories within INR 60,000"
+}
+
+### 7. General knowledge (no tool expected)
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "What is an operating system?"
+}
+
+### 8. API contract example
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"
+}
+
+### 9. Bonus: bundle total and budget
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "I want a Lenovo IdeaPad, a Logitech Mouse and a Mechanical Keyboard. Can I get all three within 50000?"
+}
+
+### 10. Empty prompt (expect 400)
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "   "
+}
