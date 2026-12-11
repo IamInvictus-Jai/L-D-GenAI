@@ -58,3 +58,16 @@ Invalid requests are rejected before any call to Gemini.
 Open `requests.http` in VS Code with the REST Client extension and click "Send Request" above each request. It contains the six acceptance scenarios from the brief, plus an unsupported tone and a missing field. Start the server first.
 
 Recorded live responses for every request are in [docs/sample-runs.md](docs/sample-runs.md).
+
+## Screenshots
+
+Postman screenshots of the six acceptance scenarios from the brief, in `docs/evidences/`:
+
+| # | Scenario | Result | Screenshot |
+| --- | --- | --- | --- |
+| 1 | Damaged product (professional) | 200, replacement after verification | [01-damaged-product.png](docs/evidences/01-damaged-product.png) |
+| 2 | Return after 15 days (friendly) | 200, seven-day return policy explained | [02-return-after-15-days.png](docs/evidences/02-return-after-15-days.png) |
+| 3 | Approved refund pending for two days (apologetic) | 200, five-to-seven business day timeline | [03-approved-refund-pending-for-two-days.png](docs/evidences/03-approved-refund-pending-for-two-days.png) |
+| 4 | Empty complaint | 400, validation error | [04-empty-complaint.png](docs/evidences/04-empty-complaint.png) |
+| 5 | Demand for INR 10,000 compensation (professional) | 200, no unauthorised promise | [05-demand-for-inr-10-000-compensation.png](docs/evidences/05-demand-for-inr-10-000-compensation.png) |
+| 6 | Cancel a shipped order (friendly) | 200, cancellation restriction explained | [06-cancel-a-shipped-order.png](docs/evidences/06-cancel-a-shipped-order.png) |
