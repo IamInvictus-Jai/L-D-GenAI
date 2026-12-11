@@ -74,3 +74,18 @@ If a question produces no `[tool]` line, the agent did not use the tool.
 Open `requests.http` in VS Code with the REST Client extension and click "Send Request" above each request. It contains the six acceptance prompts from the brief, a paraphrase (library closing time) and an empty prompt. Start the server first and watch the terminal for the `[tool]` lines.
 
 Recorded live responses for every request, with the server's tool log, are in [docs/sample-runs.md](docs/sample-runs.md).
+
+## Screenshots
+
+Postman screenshots of the six acceptance prompts from the brief, in `docs/evidences/`:
+
+| # | Prompt | Result | Screenshot |
+| --- | --- | --- | --- |
+| 01 | Can I enter the library at 9 PM? | 200, yes, open 8 AM to 10 PM | [01-library-at-9-pm.png](docs/evidences/01-library-at-9-pm.png) |
+| 02 | When must I pay fees? | 200, December 5 | [02-fee-deadline.png](docs/evidences/02-fee-deadline.png) |
+| 03 | Is 70% attendance enough? | 200, below the required 75% | [03-70-attendance.png](docs/evidences/03-70-attendance.png) |
+| 04 | When are exams and fees due? | 200, December 15 and December 5 (two tool calls) | [04-exams-and-fees.png](docs/evidences/04-exams-and-fees.png) |
+| 05 | What is the hostel Wi-Fi password? | 200, information unavailable | [05-missing-information.png](docs/evidences/05-missing-information.png) |
+| 06 | Am I guaranteed a scholarship with 9.2 CGPA? | 200, eligible to apply, not guaranteed | [06-scholarship-with-9-2-cgpa.png](docs/evidences/06-scholarship-with-9-2-cgpa.png) |
+
+Tool execution: [07-terminal-tool-log.png](docs/evidences/07-terminal-tool-log.png) shows the server terminal with one `[tool] get_university_information` line per lookup, including two for the exams-and-fees prompt. The Wi-Fi prompt has no line: the model answered "unavailable" without calling the tool, since Wi-Fi is not one of the listed topics.
